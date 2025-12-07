@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deutronix Labs – Next‑Gen Deuterated CDMO</title>
+  <meta name="description" content="Deutronix Labs – Precision isotope chemistry, deuterated APIs, custom synthesis, and isotope building blocks." />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Deutronix Labs – Next‑Gen Deuterated CDMO">
+  <meta property="og:description" content="Precision isotope chemistry for deuterated APIs and drug‑development support.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581092795360-7f07a0e96c49?auto=format&fit=crop&q=80&w=1200&h=630&crop=entropy">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon (replace with your own in /public or project root) -->
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{--primary:#00d4ff;--bg:#0a0e17;--card:#11151f;--muted:#9aa4b2}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:#fff}
+
+    /* NAV */
+    .nav{position:fixed;inset:0 0 auto 0;display:flex;justify-content:center;padding:18px;z-index:60}
+    .nav-inner{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(90deg,rgba(5,8,20,0.6),rgba(10,14,23,0.4));border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .brand{font-weight:800;font-size:1.05rem;background:linear-gradient(90deg,var(--primary),#a0f7ff);-webkit-background-clip:text;color:transparent}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    .nav-links a:hover{color:#000;background:var(--primary)}
+    .cta-small{padding:8px 14px;border-radius:999px;border:1px solid var(--primary);color:var(--primary);text-decoration:none}
+    .hamburger{display:none;background:transparent;border:0;color:var(--primary);font-size:1.2rem}
+
+    /* HERO */
+    header{min-height:84vh;display:flex;align-items:center;justify-content:center;padding:86px 20px 40px;background-image:linear-gradient(135deg,rgba(10,14,23,0.8),rgba(5,8,20,0.9)),url('https://images.unsplash.com/photo-1581092795360-7f07a0e96c49?auto=format&fit=crop&q=80&w=1800&h=1200&crop=entropy');background-size:cover;background-position:center}
+    .hero{max-width:1100px;text-align:center}
+    .hero h1{font-size:3.2rem;line-height:1.02;margin-bottom:12px;background:linear-gradient(90deg,var(--primary),#fff);-webkit-background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:1.05rem;margin-bottom:20px}
+    .cta{display:inline-block;padding:12px 28px;border-radius:999px;border:2px solid var(--primary);color:var(--primary);text-decoration:none;transition:all .28s}
+    .cta:hover{background:var(--primary);color:#000;box-shadow:0 12px 30px rgba(0,212,255,0.08);transform:translateY(-4px)}
+
+    /* SECTIONS */
+    section{padding:70px 5%}
+    h2{font-size:2.1rem;text-align:center;margin-bottom:18px;background:linear-gradient(90deg,var(--primary),#fff);-webkit-background-clip:text;color:transparent}
+    .lead{max-width:900px;margin:0 auto 40px;color:var(--muted);text-align:center}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1200px;margin:26px auto}
+    .card{background:var(--card);padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);transition:transform .35s,box-shadow .35s}
+    .card:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,0.6);border-color:rgba(0,212,255,0.12)}
+    .card i{font-size:30px;color:var(--primary);margin-bottom:12px}
+    .card h3{margin-bottom:8px}
+    .card p{color:var(--muted)}
+
+    /* SERVICES LIST */
+    .services-list{display:flex;flex-direction:column;gap:12px;max-width:900px;margin:18px auto}
+    .service-row{display:flex;gap:12px;align-items:flex-start}
+    .service-row i{min-width:36px;text-align:center}
+
+    /* STATS */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;max-width:900px;margin:20px auto}
+    .stat{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:10px;text-align:center}
+    .stat h3{font-size:1.6rem;color:var(--primary);margin-bottom:6px}
+    .stat p{color:var(--muted)}
+
+    /* TABLE-LIKE PRODUCT CARDS */
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1200px;margin:26px auto}
+    .product{background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.0));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .product h4{margin-bottom:8px}
+
+    /* BLOG / INSIGHTS */
+    .post{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* CONTACT */
+    .contact{max-width:720px;margin:0 auto;text-align:center}
+    .mail{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:999px;border:2px solid var(--primary);color:var(--primary);text-decoration:none}
+
+    /* FOOTER */
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:30px 5%;text-align:center;color:var(--muted)}
+
+    /* ANIMATIONS (small) */
+    .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .7s forwards}
+    .fade-up.delay-1{animation-delay:.12s}
+    .fade-up.delay-2{animation-delay:.28s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* RESPONSIVE */
+    @media (max-width:880px){.hero h1{font-size:2.2rem}.nav-links{display:none}.hamburger{display:inline-flex}}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="brand">DEUTRONIX LABS</div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#quality">Quality</a>
+        <a href="#insights">Insights</a>
+        <a href="#careers">Careers</a>
+        <a href="#contact" class="cta-small">Contact</a>
+      </div>
+
+      <button class="hamburger" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" style="display:none;position:fixed;top:72px;left:12px;right:12px;background:linear-gradient(180deg,rgba(5,8,20,0.98),rgba(10,14,23,0.98));border-radius:12px;padding:16px;z-index:55;border:1px solid rgba(255,255,255,0.03)">
+    <a href="#about" style="display:block;padding:10px 0;color:var(--muted);text-decoration:none">About</a>
+    <a href="#services" style="display:block;padding:10px 0;color:var(--muted);text-decoration:none">Services</a>
+    <a href="#products" style="display:block;padding:10px 0;color:var(--muted);text-decoration:none">Products</a>
+    <a href="#quality" style="display:block;padding:10px 0;color:var(--muted);text-decoration:none">Quality</a>
+    <a href="#insights" style="display:block;padding:10px 0;color:var(--muted);text-decoration:none">Insights</a>
+    <a href="#careers" style="display:block;padding:10px 0;color:var(--muted);text-decoration:none">Careers</a>
+    <a href="#contact" style="display:block;padding:10px 0;color:var(--muted);text-decoration:none">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="relative bg-gradient-to-br from-blue-900 via-indigo-800 to-blue-600 text-white py-32 px-6 overflow-hidden">
+  <!-- Animated Background Particles -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute w-32 h-32 bg-blue-300 rounded-full opacity-20 blur-3xl animate-pulse-slow top-10 left-10"></div>
+    <div class="absolute w-40 h-40 bg-indigo-300 rounded-full opacity-20 blur-3xl animate-float top-1/2 right-10"></div>
+    <div class="absolute w-24 h-24 bg-cyan-200 rounded-full opacity-20 blur-2xl animate-float-delayed bottom-10 left-1/3"></div>
+  </div>
+
+  <!-- Hero Background Image -->
+  <div class="absolute inset-0 opacity-30">
+    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1600&q=80" alt="Scientific Laboratory Isotopes" class="w-full h-full object-cover" />
+  </div>
+
+  <div class="relative max-w-6xl mx-auto text-center animate-fade-in">
+    <h1 class="text-6xl font-extrabold mb-6 drop-shadow-2xl tracking-tight">
+      Advanced Isotopes for Science & Innovation
+    </h1>
+    <p class="text-2xl max-w-4xl mx-auto mb-8 leading-relaxed opacity-95">
+      Empowering next‑generation research with high‑purity isotopes and customized labeling solutions. At Deutronix, we combine scientific precision, advanced manufacturing, and world‑class quality control to deliver isotopes trusted by universities, biotech innovators, and global pharmaceutical leaders.
+    </p>
+
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 animate-slide-up">
+      <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-white/20 hover:scale-105 transition-transform duration-300">
+        <img src="https://images.unsplash.com/photo-1581090464777-5cbf6b21a3a0?auto=format&fit=crop&w=400&q=80" alt="Stable Isotopes" class="w-full h-32 object-cover rounded-xl mb-4" />
+        <h3 class="text-xl font-semibold mb-2">High-Purity Stable Isotopes</h3>
+        <p class="opacity-90 text-sm">Over 500+ isotopically enriched materials for research, diagnostics, and breakthrough discoveries.</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-white/20 hover:scale-105 transition-transform duration-300">
+        <img src="https://images.unsplash.com/photo-1584982751601-97dcc096d1dd?auto=format&fit=crop&w=400&q=80" alt="Custom Synthesis" class="w-full h-32 object-cover rounded-xl mb-4" />
+        <h3 class="text-xl font-semibold mb-2">Custom Isotope Synthesis</h3>
+        <p class="opacity-90 text-sm">Tailored isotope‑labeled compounds designed for your specific research and analytical needs.</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-lg border border-white/20 hover:scale-105 transition-transform duration-300">
+        <img src="https://images.unsplash.com/photo-1603126857599-208a155d35ba?auto=format&fit=crop&w=400&q=80" alt="Quality Control" class="w-full h-32 object-cover rounded-xl mb-4" />
+        <h3 class="text-xl font-semibold mb-2">World-Class Quality Assurance</h3>
+        <p class="opacity-90 text-sm">Every batch is validated using advanced spectrometry and molecular analysis for unmatched reliability.</p>
+      </div>
+    </div>
+
+    <a href="#products" class="mt-12 inline-block bg-white text-blue-900 font-bold px-10 py-4 rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition duration-300">
+      Browse Our Isotope Catalog
+    </a>
+  </div>
+</header>
+
+
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="fade-up">About Deutronix Labs</h2>
+      <p class="lead fade-up delay-1">We combine decades of isotope‑chemistry experience with modern CDMO capabilities to deliver high‑purity deuterated building blocks, custom labeled compounds, and clinical supply. From R&amp;D to commercial scale, our team supports route design, scale‑up, analytics, and regulatory documentation.</p>
+
+      <div class="stats">
+        <div class="stat fade-up"><h3>50+</h3><p>Deuterated building blocks</p></div>
+        <div class="stat fade-up delay-1"><h3>kg→tons</h3><p>Scalable manufacturing</p></div>
+        <div class="stat fade-up delay-2"><h3>cGMP</h3><p>Clinical & commercial supply</p></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="background:#0f1620; color:#e9f7ff">
+      <h2 class="fade-up">Services & Custom Synthesis</h2>
+      <p class="lead fade-up delay-1">Comprehensive isotope services tailored to pharma, biotech and academic researchers.</p>
+
+      <div class="grid">
+        <div class="card fade-up">
+          <i class="fas fa-vials"></i>
+          <h3>Custom Deuteration & Labeling</h3>
+          <p>Targeted deuteration, multi‑label incorporation (D, 13C, 15N), chiral integrity preserved where required.</p>
+        </div>
+
+        <div class="card fade-up delay-1">
+          <i class="fas fa-flask"></i>
+          <h3>Process Development & Scale‑Up</h3>
+          <p>Route design, safety review, impurity profiling and scalable processes to cGMP standard.</p>
+        </div>
+
+        <div class="card fade-up delay-2">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Analytical & QC</h3>
+          <p>NMR, LC‑MS, GC, isotopic enrichment analysis and full CoA for every lot.</p>
+        </div>
+
+        <div class="card fade-up">
+          <i class="fas fa-industry"></i>
+          <h3>cGMP Manufacturing</h3>
+          <p>Clinical & commercial batches with full documentation, batch records and cold‑chain handling if required.</p>
+        </div>
+
+        <div class="card fade-up delay-1">
+          <i class="fas fa-user-friends"></i>
+          <h3>Partnering & Tech Transfer</h3>
+          <p>Flexible partnering — from fee‑for‑service to long‑term supply agreements and technology transfer.</p>
+        </div>
+
+        <div class="card fade-up delay-2">
+          <i class="fas fa-file-alt"></i>
+          <h3>Regulatory Support</h3>
+          <p>COA, stability packages and regulatory documentation to support IND / NDA submissions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <h2 class="fade-up">Products & Catalog</h2>
+      <p class="lead fade-up delay-1">In‑stock and custom deuterated solvents, standards, building blocks and API intermediates. Quick quotes and flexible packaging.</p>
+
+      <div class="product-grid">
+        <div class="product fade-up"><h4>D₂O (Deuterium Oxide)</h4><p class="muted">High‑purity D₂O for analytical and synthesis use. Multiple bottle sizes.</p></div>
+        <div class="product fade-up delay-1"><h4>Deuterated Solvents</h4><p class="muted">CDCl₃, DMSO‑d6, CD₃OD and others for NMR and analytical workflows.</p></div>
+        <div class="product fade-up delay-2"><h4>Deuterated Amino Acids</h4><p class="muted">Custom labeled amino acids for peptide & proteomics research.</p></div>
+        <div class="product fade-up"><h4>API Intermediates</h4><p class="muted">Custom deuterated intermediates, scalable to kg levels.</p></div>
+      </div>
+
+      <p style="text-align:center;margin-top:18px"><a href="#contact" class="cta">Request Catalog / Quote</a></p>
+    </section>
+
+    <!-- QUALITY -->
+    <section id="quality" style="background:#0f1620; color:#e9f7ff">
+      <h2 class="fade-up">Quality & Documentation</h2>
+      <p class="lead fade-up delay-1">Each product and custom batch ships with a Certificate of Analysis. Our QC lab performs isotopic enrichment analysis, identity testing and impurity profiling.</p>
+
+      <div class="services-list">
+        <div class="service-row"><i class="fas fa-check-circle"></i><div><strong>Isotopic Purity</strong><div style="color:var(--muted)">Typical enrichment &gt;98–99% (compound dependent)</div></div></div>
+        <div class="service-row"><i class="fas fa-vial"></i><div><strong>Analytical Methods</strong><div style="color:var(--muted)">NMR, LC‑MS, GC, IR & specialized isotope analysis</div></div></div>
+        <div class="service-row"><i class="fas fa-file-contract"></i><div><strong>Documentation</strong><div style="color:var(--muted)">CoA, batch records, stability reports and regulatory packages</div></div></div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS / NEWS -->
+    <section id="insights">
+      <h2 class="fade-up">Insights & Applications</h2>
+      <p class="lead fade-up delay-1">Technical notes, application notes and use‑cases showing how isotope labeling unlocks better medicines and cleaner analytics.</p>
+
+      <div class="grid">
+        <article class="post fade-up">
+          <h3>Why Deuteration Improves Drug Stability</h3>
+          <p class="muted">A technical overview of the kinetic isotope effect and typical impact on half‑life and metabolite profile.</p>
+          <p><a href="#">Read more →</a></p>
+        </article>
+
+        <article class="post fade-up delay-1">
+          <h3>Choosing the Right Deuterated Solvent for NMR</h3>
+          <p class="muted">Practical guidance for analytical chemists on solvent selection, storage and moisture control.</p>
+          <p><a href="#">Read more →</a></p>
+        </article>
+
+        <article class="post fade-up delay-2">
+          <h3>Case Study: Custom API Deuteration (Scale‑up to 50 kg)</h3>
+          <p class="muted">Anonymized case study showing route optimization, impurity control and regulatory readiness.</p>
+          <p><a href="#">Read more →</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAREERS -->
+    <section id="careers" style="background:#0f1620; color:#e9f7ff">
+      <h2 class="fade-up">Careers</h2>
+      <p class="lead fade-up delay-1">We hire chemists, engineers, quality specialists and business professionals. Join a team building the future of isotope chemistry.</p>
+      <div class="grid">
+        <div class="card fade-up"><h3>Senior Process Chemist</h3><p class="muted">Lead scale‑up projects and process development.</p><p><a href="#">Apply →</a></p></div>
+        <div class="card fade-up delay-1"><h3>Quality Scientist</h3><p class="muted">Develop and run analytical methods for QA/QC.</p><p><a href="#">Apply →</a></p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="fade-up">Contact & Request Quote</h2>
+      <p class="lead fade-up delay-1">Send requirements (structure, scale, timeline) to our team and we will respond with a proposal.</p>
+      <div class="contact fade-up delay-2">
+        <p>Email: <strong style="color:var(--primary)">hello@deutronixlabs.com</strong></p>
+        <p><a href="mailto:hello@deutronixlabs.com" class="mail">Email Request</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Deutronix Labs. All rights reserved. · <a href="#" style="color:var(--primary);text-decoration:none">deutronixlabs.com</a></p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let open = false;
+    menuBtn && menuBtn.addEventListener('click', ()=>{
+      open = !open; mobileMenu.style.display = open ? 'block' : 'none'; menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Fade-in on load
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{
+        el.style.opacity = 0; el.style.transform = 'translateY(10px)';
+        setTimeout(()=>{ el.style.transition = 'opacity .6s ease, transform .6s ease'; el.style.opacity = 1; el.style.transform = 'none'; }, 120 + i*80);
+      });
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){ const target = document.querySelector(href); if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); mobileMenu.style.display='none'; open=false; menuBtn && menuBtn.setAttribute('aria-expanded','false'); } }
+      });
+    });
+  </script>
+</body>
+</html>
